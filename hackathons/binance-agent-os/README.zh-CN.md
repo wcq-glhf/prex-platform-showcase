@@ -29,12 +29,14 @@ flowchart LR
     S --> R[用户确认并回测]
 ```
 
-## 四个 PREX 工具
+## 比赛演示使用的四个 PREX 核心工具
 
 - `prex_get_market_context`：单标的趋势、动量、RSI、EMA、ATR、成交量和区间位置分析。
 - `prex_rank_market_momentum`：在同一时间点对 2–20 个标的进行横截面强弱排名。
 - `prex_list_public_strategies`：读取经过隐私保护的公开策略和表现摘要。
 - `prex_prepare_binance_trade_plan`：校验方向、止盈止损、名义价值、杠杆、预计保证金、最大亏损和盈亏比；不会提交订单。
+
+录制提交视频时使用的是以上四个核心工具。当前生产 MCP 已升级到 1.1.0，并向后兼容原流程，同时新增 `prex_get_started`、`prex_create_backtest`、`prex_get_backtest_result`、`prex_analyze_equity` 和 `prex_list_backtest_factors`。只有创建回测会写入临时研究任务；MCP 仍不提供下单、转账或提现工具。完整目录见 [PREX 开发者文档](https://prex.best/api-docs)。
 
 ## 安全边界
 

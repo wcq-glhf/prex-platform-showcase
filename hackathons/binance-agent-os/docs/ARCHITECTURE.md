@@ -12,7 +12,7 @@ Binance owns the venue connection, authentication, permission screen, live data,
 
 ### PREX Strategy MCP
 
-PREX exposes a stateless Streamable HTTP MCP endpoint. It provides four bounded, read-only research tools. Requests are size-limited, allowlisted, and rate-limited.
+PREX exposes a Streamable HTTP MCP endpoint. The recorded competition workflow uses four bounded, read-only research tools. The current backward-compatible 1.1.0 service exposes nine tools in total, including guided intent, equity analysis, factor discovery, and asynchronous backtest creation/result retrieval. Only backtest creation writes temporary research-job state; no tool can place an order, transfer funds, or withdraw assets. Requests are size-limited, allowlisted, and rate-limited.
 
 ### PREX Strategy Studio
 
@@ -44,4 +44,3 @@ sequenceDiagram
 The split keeps venue authority and strategy intelligence separate. Binance remains authoritative for Binance market/account data. PREX remains responsible for transforming research context into transparent strategy specifications and validation workflows.
 
 The architecture also prevents PREX's public research endpoint from holding Binance user tokens or silently executing trades.
-

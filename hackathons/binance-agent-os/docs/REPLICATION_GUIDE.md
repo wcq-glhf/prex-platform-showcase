@@ -24,7 +24,7 @@ npm run verify
 npm run demo:eth
 ```
 
-The first command initializes the MCP connection and confirms that four PREX tools are available. The second runs a read-only ETHUSDT 1-hour analysis and prints the Strategy Studio handoff URL.
+The first command initializes the MCP connection, confirms that the original four demo tools remain available, and prints the complete current catalog. The second runs a read-only ETHUSDT 1-hour analysis and prints the Strategy Studio handoff URL.
 
 ## 4. Connect Binance Agent OS
 
@@ -46,7 +46,7 @@ Add a second Streamable HTTP server:
 https://prex.best/api/mcp
 ```
 
-PREX Strategy MCP is public, read-only, and rate-limited. It does not require a token and exposes no order, transfer, signing, or withdrawal tool.
+PREX Strategy MCP is public, non-trading, and rate-limited. It does not require a token and exposes no order, transfer, signing, or withdrawal tool. The recorded workflow uses read-only analysis tools; the current service also includes `prex_create_backtest`, which creates an expiring research job but cannot save, publish, deploy, or trade.
 
 For Codex, copy the entries from [`config/codex.example.toml`](../config/codex.example.toml) into your MCP configuration, then restart or reconnect the MCP clients.
 
@@ -58,7 +58,7 @@ Confirm that the host shows both servers as connected:
 
 ```text
 binance-agent-os   connected   Market Data only
-prex-strategy      connected   read-only
+prex-strategy      connected   research only / no trading
 ```
 
 ## 7. Reproduce the workflow

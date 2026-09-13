@@ -2,6 +2,37 @@
 
 This changelog summarizes public product progress. It does not include source code, credentials, private infrastructure, or proprietary strategy logic.
 
+## 2026-09-14
+
+- Expanded PREX Strategy MCP from the original four-tool competition workflow to nine bounded research tools, adding guided intent, asynchronous backtest creation and result retrieval, equity analysis, and factor discovery.
+- Published a redesigned developer API page with Codex setup, JSON-RPC examples, REST endpoints, the complete MCP catalog, and explicit research-versus-execution boundaries.
+- Rebuilt Strategy Rankings as a compact comparison table with overall, return, low-drawdown, and emerging modes instead of oversized podium cards.
+- Added market and period filters, compact equity curves, consistent execution counts, and a shared score that balances return, drawdown, Sharpe, operating history, and sample size.
+- Redesigned the liquidation-pressure map around true-scale price-level bars and cumulative upper/lower pressure curves, with BTC/ETH, range, zoom, drag, and reset controls.
+- Simplified the liquidation research layout by removing repeated pressure cards and keeping the most relevant summaries next to the chart.
+- Improved Telegram account linking on mobile with same-session return handling, focus-based status refresh, and clearer connection feedback.
+
+## 2026-09-12
+
+- Added conversational responses to the PREX AI Assistant so greetings, identity questions, ordinary chat, and unclear input no longer jump directly into a strategy workflow.
+- Added intent-aware next steps for market analysis, strategy backtesting, and public-strategy discovery while keeping execution and backtesting behind explicit user actions.
+- Added concise visible processing states without exposing or fabricating private model reasoning.
+- Extended selected institutional and BlackRock on-chain notifications to all currently linked Telegram recipients.
+
+## 2026-09-11
+
+- Replaced the one-time onboarding-only experience with a persistent PREX AI Assistant workspace.
+- Added separate Market analysis, Strategy backtest, and Find a strategy tasks, plus a New task action and session-level conversation continuity.
+- Kept account connection optional for analysis and research; live parameters still require user confirmation in the original execution workflow.
+
+## 2026-09-09
+
+- Added public strategy-author profiles with author identity, follower count, published-strategy history, current metrics, and follow/unfollow controls.
+- Assigned PREX official public strategies to a dedicated system author without changing private strategy ownership or execution permissions.
+- Added a read-only PREX Strategy MCP for single-symbol market context, cross-sectional ranking, public-strategy discovery, and risk-checked Binance trade-plan preparation.
+- Connected PREX research tools with Binance Agent OS market data through a dual-MCP hackathon workflow while keeping existing API-based live strategy execution independent.
+- Added public-result sanitization so MCP responses and public strategy surfaces do not expose private factor definitions or invalid numeric metrics.
+
 ## 2026-08-20
 
 - Added an explicit publish action for saved backtests so users can make a strategy discoverable without exposing its private factor definitions.

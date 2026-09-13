@@ -7,11 +7,14 @@ This roadmap is product-facing and may change as the platform evolves.
 - Improve the crypto and US stock contract trading workspaces, including more symbols, clearer exchange availability, and better order-state feedback.
 - Expand A-share and Hong Kong equity coverage, improve data freshness, and deepen filings, research, catalyst, and risk context.
 - Improve PREX AI analysis quality with richer market context, clearer uncertainty handling, and more useful quick-fill trade parameters.
+- Deepen the persistent PREX AI Assistant with better intent handling, conversation recovery, and clearer transitions into analysis, backtesting, and strategy discovery.
 - Expand Telegram AI alerts with clearer signal lifecycle updates, delivery history, and additional user-controlled notification channels.
 - Improve prediction-market discovery and trade execution flows.
 - Improve natural-language strategy parsing for backtests and strategy creation.
 - Improve live-strategy execution reliability across Binance and OKX.
 - Improve copy-trading setup, allocation estimates, and risk controls.
+- Improve strategy-author discovery, follow feeds, and author-level performance context.
+- Improve the nine-tool PREX Strategy MCP with stronger research context, scoped job reliability, clearer client diagnostics, and more reproducible examples while preserving the boundary between research and execution.
 - Continue refining mobile layouts for dense trading, strategy, portfolio, and scanner views.
 - Add more public product screenshots, demo videos, and strategy examples.
 
@@ -37,7 +40,7 @@ This roadmap is product-facing and may change as the platform evolves.
 
 - Improve one-click strategy startup and stop-and-close workflows.
 - Add clearer risk warnings and position-drift summaries.
-- Build a stronger strategy leaderboard based on live performance.
+- Deepen the strategy leaderboard with clearer eligibility, longer observation windows, and more robust risk-adjusted comparisons.
 - Expand copy-trading subscription controls.
 - Add user-facing strategy audit history.
 - Improve Binance/OKX compatibility for edge cases such as exchange agreements, precision, minimum order size, and canceled orders.
@@ -47,7 +50,7 @@ This roadmap is product-facing and may change as the platform evolves.
 - Improve Meme Scanner ranking quality and risk labeling.
 - Add more token detail signals.
 - Add watchlists and alerts for token score, liquidity, and holder-risk changes.
-- Improve liquidity and liquidation-pressure maps for futures research.
+- Expand liquidation-pressure research with more market coverage, historical comparison, and clearer data-quality context.
 - Add richer market research views for AI-assisted opportunity discovery.
 
 ## Growth And Community

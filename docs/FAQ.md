@@ -10,11 +10,11 @@ Open [https://prex.best](https://prex.best).
 
 ## What is PREX?
 
-PREX is an AI trading agent platform for global markets. It helps users discover opportunities, evaluate strategies, run live execution, and manage risk across prediction markets, exchange-traded strategies, US stock perpetuals, and on-chain research tools.
+PREX is an AI strategy creation and execution platform for everyday traders, built as an AI trading agent product across global markets. It helps users discover opportunities, turn ideas into testable strategies, evaluate results, publish or follow strategies, and manage user-controlled execution.
 
-## How does PREX help a new user get started?
+## What is the PREX AI Assistant?
 
-PREX includes a first-login launcher with direct paths to AI market analysis, natural-language backtesting, and the live strategy marketplace. A separate workflow page explains the product journey from discovery to validation and user-controlled execution.
+The PREX AI Assistant is a persistent conversational workspace for ordinary questions, market-analysis requests, strategy ideas, and public-strategy discovery. It understands the request first, responds in place, and presents an explicit next step into the relevant PREX tool. It does not silently run a backtest, place a trade, or transfer funds.
 
 ## What markets does PREX currently support?
 
@@ -38,7 +38,7 @@ Yes. PREX supports a conversation-first Strategy Studio, local chat and draft re
 
 ## Can PREX send AI opportunities to Telegram?
 
-Yes. An authenticated user can link `PREXSignalsBot` from Settings and receive qualified opportunities plus follow-up updates when a setup is invalidated or reverses. PREX does not automatically place or close orders from these notifications, and users can send `/stop` to unsubscribe.
+Yes. An authenticated user can link `PREXSignalsBot` from Settings on desktop or mobile and receive qualified opportunities, selected institutional-flow alerts, and follow-up updates. PREX does not automatically place or close orders from these notifications, and users can send `/stop` to unsubscribe.
 
 ## Does PREX support live trading?
 
@@ -47,6 +47,18 @@ PREX supports user-configured Binance and OKX live strategy execution workflows.
 ## Can users copy or run public strategies?
 
 Yes. The strategy library can show PREX strategies, external live strategies, stock-perp beta strategies, saved backtests, and public candidates. Users still configure their own exchange API credentials before enabling live execution or copy-trading.
+
+## How are public strategies ranked?
+
+PREX compares public strategies on a shared performance basis. The overall view considers return, drawdown, Sharpe, operating history, and execution samples rather than sorting only by headline return. Users can also inspect return, low-drawdown, and emerging views and filter by market or period. A strategy needs enough execution samples before it enters the formal ranking.
+
+## Can users follow strategy authors?
+
+Yes. Published strategies link to public author profiles that show the author's identity, followers, published strategies, and current strategy metrics. Signed-in users can follow or unfollow an author and review followed authors from Settings.
+
+## What is the PREX Strategy MCP?
+
+It is a public, non-trading research MCP for AI agents. Version 1.1.0 exposes nine bounded tools for guided intent, single-symbol crypto analysis, cross-market ranking, A-share/Hong Kong equity analysis, public-strategy and factor discovery, asynchronous backtests, result retrieval, and risk-checked Binance trade-plan preparation. Only `prex_create_backtest` creates temporary research state; no tool can place orders, transfer funds, withdraw assets, or replace PREX's existing exchange-API live execution.
 
 ## What is the Meme Scanner?
 
@@ -62,7 +74,7 @@ PREX is designed around user-controlled wallets and user-controlled exchange acc
 
 ## Is the liquidity map exact exchange liquidation data?
 
-No. It is a trading research view for BTC and ETH that combines visible liquidity information and pressure-zone estimation. It should be used as a decision-support tool, not as guaranteed account-level liquidation data.
+No. It is a trading research view for BTC and ETH that estimates price-level pressure across available market inputs. True-scale bars and cumulative upper/lower curves help compare zones, but the result is not guaranteed account-level liquidation data and should remain decision support.
 
 ## What does the analytics board track?
 

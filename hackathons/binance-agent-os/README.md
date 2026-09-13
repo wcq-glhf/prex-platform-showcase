@@ -42,10 +42,10 @@ The two MCP servers have separate responsibilities:
 | Service | Responsibility | Default permission |
 |---|---|---|
 | Binance Agent OS MCP | Live market data and Binance-side context | Market data only |
-| PREX Strategy MCP | Analysis, ranking, public strategy discovery, and trade-plan validation | Read-only |
+| PREX Strategy MCP | Analysis, ranking, public strategy discovery, and trade-plan validation | Research only; no trade execution |
 | PREX Strategy Studio | Review, backtest, save, and publish a strategy | User initiated |
 
-## PREX MCP tools
+## PREX MCP tools used in the recorded demo
 
 | Tool | What it does |
 |---|---|
@@ -55,6 +55,8 @@ The two MCP servers have separate responsibilities:
 | `prex_prepare_binance_trade_plan` | Validates direction, TP/SL, notional, leverage, margin, maximum loss, and risk/reward. It never submits an order. |
 
 Single-asset analysis and cross-market ranking can return a `strategyStudio.url`. The URL opens a prefilled strategy idea for user review; it never starts a backtest or trade automatically.
+
+The recorded submission used these four core tools. The current production MCP is version 1.1.0 and remains backward compatible while exposing five additional research tools: `prex_get_started`, `prex_create_backtest`, `prex_get_backtest_result`, `prex_analyze_equity`, and `prex_list_backtest_factors`. Only backtest creation writes temporary research-job state; the MCP still exposes no order, transfer, or withdrawal tool. See the [current PREX developer docs](https://prex.best/api-docs).
 
 ## Connect the agent
 
@@ -80,7 +82,7 @@ npm run verify
 npm run demo:eth
 ```
 
-`npm run verify` checks MCP initialization and tool discovery. `npm run demo:eth` calls the read-only single-asset analysis tool and prints a compact result.
+`npm run verify` checks MCP initialization, confirms that the original four demo tools remain available, and prints the complete current catalog. `npm run demo:eth` calls the read-only single-asset analysis tool and prints a compact result.
 
 ## Suggested demo
 

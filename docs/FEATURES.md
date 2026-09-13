@@ -4,7 +4,7 @@ This document describes the public-facing PREX product capabilities. It intentio
 
 ## 1. Global Market Surface
 
-PREX is moving from a single-market trading tool toward an AI trading agent platform for global markets.
+PREX is an AI strategy creation and execution platform for everyday traders, built as an AI trading agent product across global markets.
 
 Current capabilities:
 
@@ -14,14 +14,17 @@ Current capabilities:
 - English and Chinese UI support across core surfaces.
 - Mobile web improvements for dense trading and strategy pages.
 
-## Guided Onboarding And Product Workflow
+## Persistent PREX AI Assistant And Product Workflow
 
-PREX now gives new users a clearer path through the product.
+PREX gives both new and returning users a conversational starting point for the product.
 
 Current capabilities:
 
-- A first-login goal launcher that can take users directly to PREX AI analysis, natural-language backtesting, or the live strategy marketplace.
-- AI analysis and natural-language backtesting are highlighted as recommended starting points.
+- A persistent AI Assistant workspace with separate market-analysis, strategy-backtest, and public-strategy discovery tasks.
+- Ordinary greetings, identity questions, and unclear text receive a useful response in place instead of being misrouted into Strategy Studio.
+- Multi-turn context remains available during the current browser session, while New task clears the active conversation and draft state.
+- Clear processing states explain that PREX is understanding the request and matching product capabilities without exposing or fabricating private model reasoning.
+- Market analysis, backtesting, trading, transfer, and deployment requests require an explicit user action before entering the relevant tool.
 - A dedicated workflow page explains the journey from opportunity discovery to analysis and validation, followed by user-controlled execution.
 - The home-page market CTA opens the US stock perpetual workspace directly.
 - The strategy navigation now uses clearer Strategy Marketplace, Backtest, and Live Management labels.
@@ -34,7 +37,9 @@ Current capabilities:
 
 - One-click Bot launch from the authenticated Settings page.
 - Secure account linking through a single-use start token.
+- Mobile-friendly linking that returns users to the same browser session and refreshes connection status when the page regains focus.
 - Qualified AI opportunity notifications.
+- Selected BlackRock and institutional on-chain flow notifications can be broadcast to all currently linked recipients.
 - Follow-up messages when a setup is invalidated or reverses.
 - Test-message delivery and connection-state refresh.
 - `/stop` unsubscribe support.
@@ -172,8 +177,12 @@ PREX is building toward a practical strategy marketplace and copy-trading layer.
 
 Current capabilities:
 
-- Strategy leaderboard focused on real live-traded strategies.
-- Live strategy performance, ROI, drawdown, capital, order activity, and follower-style metadata.
+- A compact strategy ranking table instead of oversized podium cards, leaving more room for direct comparison.
+- Overall, return, low-drawdown, and emerging ranking modes.
+- Market and observation-period filters, compact equity curves, execution counts, and consistent finite percentage formatting.
+- A shared risk-adjusted score that considers return, drawdown, Sharpe, operating history, and execution samples instead of return alone.
+- A minimum execution-sample requirement before a public strategy enters the formal ranking.
+- Separate Strategies and Users ranking views.
 - Live strategy charts with synchronized equity and drawdown panels, explicit axes, time labels, hover inspection, and responsive horizontal access.
 - Copy-trading subscription setup.
 - Allocation, leverage, slippage, and loss-cap controls.
@@ -183,7 +192,20 @@ Current capabilities:
 - Exchange-side external strategies can appear in the leaderboard and copy-trading flow.
 - Historical external strategy records can remain visible after real trading activity has occurred.
 
-## 9. Meme Scanner
+## 9. Strategy Authors And Following
+
+Every published strategy can be connected to a visible author identity.
+
+Current capabilities:
+
+- Author name, avatar, official badge where applicable, follower count, published-strategy count, and trending-strategy count.
+- Dedicated public author pages that collect the author's published strategies and current performance metrics.
+- Authenticated follow and unfollow actions with immediate count refresh.
+- A Settings view for authors the current user follows.
+- Profile-name and avatar changes flow through to navigation and public author surfaces.
+- PREX official strategies use a dedicated system author identity without changing the private owner or execution permissions of an underlying live configuration.
+
+## 10. Meme Scanner
 
 The Meme Scanner is designed for small-cap token discovery and risk screening.
 
@@ -205,20 +227,41 @@ Views:
 - Detail page with token profile, liquidity pools, top traders, risk structure, and K-line chart.
 - K-line chart supports interval switching, drag, zoom, reset, and hover tooltip.
 
-## 10. Liquidity And Liquidation-Pressure Tools
+## 11. Liquidity And Liquidation-Pressure Tools
 
 PREX includes futures research tools for estimating liquidity and liquidation-pressure zones.
 
 Current capabilities:
 
-- BTC and ETH focused map.
-- Multi-exchange comparison surface.
-- Real visible order-book columns where available.
-- Broader price range visualization.
-- Mouse hover values and zoom/drag interaction.
+- BTC and ETH focused liquidation-pressure map.
+- Multi-exchange aggregation where available.
+- Linear, true-scale pressure bars instead of visually normalized bars that can exaggerate smaller levels.
+- Separate cumulative lower-side and upper-side pressure curves on the same chart.
+- Current price, upper/lower pressure ratio, total pressure size, and strongest pressure level summaries.
+- Range controls, wheel zoom, drag, reset, price labels, and strongest-zone inspection inside one chart-focused layout.
 - Designed as a trading research aid rather than an exchange account-level liquidation feed.
 
-## 11. Invite, Analytics, Updates, And Support
+## 12. Agent Integrations And Public MCP
+
+PREX exposes a public, non-trading Strategy MCP that can be combined with Binance Agent OS market data in a supported external agent.
+
+Current capabilities:
+
+- Intent-aware guidance that preserves supplied parameters and asks for one missing requirement at a time.
+- Single-symbol market context covering momentum, RSI, EMA, ATR, volume, and range position.
+- Same-time cross-sectional momentum ranking across 2–20 perpetual symbols.
+- A-share and Hong Kong equity analysis covering structure, risks, catalysts, filings, and research context.
+- Public-strategy search using the same continuous-performance basis as the public detail page without exposing private factors.
+- Categorized discovery of cross-sectional and causality-checked time-series factors.
+- Asynchronous backtest creation from natural language or a complete structured strategy, followed by scoped result retrieval and report links.
+- Risk-checked Binance trade-plan preparation covering direction, entry, TP/SL, notional, leverage, estimated margin, maximum loss, and risk/reward; the tool never places the order.
+- Strategy Studio links that prefill a complete draft idea for user review without automatically running a backtest.
+- Stateless MCP Streamable HTTP transport with input allowlists, numeric bounds, and request-rate controls.
+- A dedicated developer page with Codex connection instructions, JSON-RPC examples, the complete nine-tool catalog, REST endpoints, and safety boundaries.
+
+This integration does not replace PREX's existing exchange-API live execution. Eight tools are read-only or pure computation; `prex_create_backtest` creates an expiring research job but cannot save, publish, deploy, or trade. Binance account or trade actions remain within Binance's official MCP and its permission model.
+
+## 13. Invite, Analytics, Updates, And Support
 
 PREX includes lightweight growth, analytics, and support workflows.
 
@@ -232,7 +275,7 @@ Current capabilities:
 - Notification bell for product updates.
 - Customer support widget with Telegram contact.
 
-## 12. Mobile Web Experience
+## 14. Mobile Web Experience
 
 PREX supports mobile browser access for core product surfaces.
 
