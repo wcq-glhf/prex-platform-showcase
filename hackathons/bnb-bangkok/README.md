@@ -1,6 +1,17 @@
-# PREX at BNB Bangkok: from market data to a test order
+# PREX at BNB Bangkok: from a trading idea to a backtest
 
-[Live demo: PREX homepage](https://prex.best/) · [Living Brain walkthrough](LIVING_BRAIN.md) · [One-page CMC integration brief](INTEGRATION.md) · [Historical testnet fills](TESTNET_EVIDENCE.md)
+[Demo: PREX homepage](https://prex.best/) · [Open the backtest chat](https://prex.best/strategies?view=backtest#backtest)
+
+## Try it as a judge
+
+1. From the homepage, open **Strategies → Backtest → Chat** (策略 → 策略回测 → 对话构建). Sign in if prompted. No exchange account, wallet connection or deposit is needed.
+2. Paste this idea: **“Backtest BTCUSDT, ETHUSDT and BNBUSDT on Binance USDT perpetuals. Use closed 1h candles. Every 24 bars, rank the three by their past 24-bar return. Hold only the strongest, long at 1×. Use the last 90 days.”**
+3. Check that the proposed rules show three candidates, one long position and daily rebalancing. Set the dates or simulation costs if asked, then run the **historical backtest**. Inspect the equity curve and maximum drawdown. That completes the demo; no order is sent.
+4. Optional: choose **Remember** to save the daily version. In a **New chat**, ask “Use my last strategy, but rebalance weekly.” Check that only the rebalance interval changes (24 → 168 hourly bars). [How recall works on a new account and on a Living Brain–enabled account](LIVING_BRAIN.md).
+
+**中文示例：**「用币安 USDT 永续的 BTC、ETH、BNB 回测最近 90 天。用已收盘的 1 小时 K 线，每 24 根按过去 24 根涨幅排名，只做多第一名，1 倍杠杆。」核对规则后运行回测，看收益曲线和最大回撤即可。
+
+## What was built
 
 **Before the hackathon:** PREX already let traders describe a strategy in chat, backtest it, publish or follow it, and monitor positions and fills. It already supported trading workflows for Binance, OKX and Hyperliquid. Those features explain where the demo fits; they are not new submissions.
 
@@ -13,19 +24,7 @@
 | PREX — decisions and sizing | Applies the selected strategy, calculates direction and target weights, then sizes orders against Aster's book and contract rules. A preview assumes a flat account; the authorized strategy runner uses its actual positions. |
 | Aster Testnet — execution | Provides the executable order book, receives authorized orders and reports fills. The trading account uses test USDT, not BSC mainnet funds. |
 
-## Start from the homepage
-
-- **Resume strategy research:** Open **Strategies → Backtest → Chat**. Save an executable draft with **Remember**, then start a **New chat** and ask: “Use my last strategy, change rebalance to weekly.” [See the two-session walkthrough](LIVING_BRAIN.md), including what a new account can try and how to identify a Living Brain match.
-- **Preview a trade plan:** Open **Strategies → Live Management** and follow the steps below. No saved memory is required for this demo.
-
-## Try the CMC and Aster preview as a new user
-
-1. Sign in at [PREX Strategies](https://prex.best/strategies?view=live#live), open **Create Live Setup** (创建实盘) and select **BNB · Aster**.
-2. Enter **180** as the test allocation and click **Try a long/short basket** (试算多空组合). It is a sizing input, not a deposit. No exchange account, funds or wallet signature are needed to preview.
-3. Inspect **PREX target weights**, the estimated quantities and the notice that no orders were sent. Expand **Verify CMC data source** (核对 CMC 数据来源) for the endpoint and per-market candle counts. The BNB Chain panel identifies the mainnet USDT reference separately. Results can change when a new candle closes.
-4. To see the order ticket, open [PREX Markets](https://prex.best/markets?venue=aster-testnet&view=crypto&symbol=ETHUSDT#crypto). The manual ticket uses the **Aster** book, not a CMC candle, for its reference price.
-
-**Access boundary:** A new account can preview but cannot submit orders or start a scheduled strategy. Only a linked demo account with active trading authorization can do either. A preview is not a fill. The optional SNDK example uses a fixed target and Aster depth; it is not a CMC-powered stock signal.
+The chat example above uses the selected Binance market's historical data. It is not evidence of a CMC call or an Aster fill. For the separate BNB integration, see the [one-page CMC brief](INTEGRATION.md) and [recorded Aster testnet fills](TESTNET_EVIDENCE.md). Neither requires using a trading account to review.
 
 ## Reproduce the integration (Node.js 24, no dependencies)
 
