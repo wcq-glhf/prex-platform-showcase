@@ -1,6 +1,6 @@
 # PREX at BNB Bangkok: from market data to a test order
 
-[Try PREX](https://prex.best/strategies?view=live#live) · [One-page integration brief](INTEGRATION.md) · [Historical testnet fills](TESTNET_EVIDENCE.md)
+[Live demo: PREX homepage](https://prex.best/) · [Living Brain walkthrough](LIVING_BRAIN.md) · [One-page CMC integration brief](INTEGRATION.md) · [Historical testnet fills](TESTNET_EVIDENCE.md)
 
 **Before the hackathon:** PREX already let traders describe a strategy in chat, backtest it, publish or follow it, and monitor positions and fills. It already supported trading workflows for Binance, OKX and Hyperliquid. Those features explain where the demo fits; they are not new submissions.
 
@@ -8,11 +8,17 @@
 
 | Who does what? | In this demo |
 | --- | --- |
+| Living Brain — memory | Helps an authorized user find a strategy they saved in a previous chat, using its summary and research note. PREX restores the exact version. Memory does not select trades. |
 | CoinMarketCap Pro — data | Identifies crypto assets and supplies closed USD candles. It also supplies a separate BNB Smart Chain USDT price and pool-liquidity reference. It does not choose trades. |
 | PREX — decisions and sizing | Applies the selected strategy, calculates direction and target weights, then sizes orders against Aster's book and contract rules. A preview assumes a flat account; the authorized strategy runner uses its actual positions. |
 | Aster Testnet — execution | Provides the executable order book, receives authorized orders and reports fills. The trading account uses test USDT, not BSC mainnet funds. |
 
-## Try it as a new user
+## Start from the homepage
+
+- **Resume strategy research:** Open **Strategies → Backtest → Chat**. Save an executable draft with **Remember**, then start a **New chat** and ask: “Use my last strategy, change rebalance to weekly.” [See the two-session walkthrough](LIVING_BRAIN.md), including what a new account can try and how to identify a Living Brain match.
+- **Preview a trade plan:** Open **Strategies → Live Management** and follow the steps below. No saved memory is required for this demo.
+
+## Try the CMC and Aster preview as a new user
 
 1. Sign in at [PREX Strategies](https://prex.best/strategies?view=live#live), open **Create Live Setup** (创建实盘) and select **BNB · Aster**.
 2. Enter **180** as the test allocation and click **Try a long/short basket** (试算多空组合). It is a sizing input, not a deposit. No exchange account, funds or wallet signature are needed to preview.

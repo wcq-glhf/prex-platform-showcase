@@ -8,7 +8,7 @@ Live product: [https://prex.best](https://prex.best)
 
 ## Hackathon submissions
 
-- [PREX × BNB Bangkok: CMC data → PREX strategy → Aster Testnet](hackathons/bnb-bangkok/README.md) · [One-page integration brief](hackathons/bnb-bangkok/INTEGRATION.md) · [Hosted demo](https://prex.best/strategies?view=live#live).
+- **BNB Bangkok:** [Live demo: PREX homepage](https://prex.best/) · [CMC data → PREX strategy → Aster Testnet](hackathons/bnb-bangkok/README.md) · [Living Brain: reuse a strategy in a new chat](hackathons/bnb-bangkok/LIVING_BRAIN.md) · [One-page CMC integration brief](hackathons/bnb-bangkok/INTEGRATION.md).
 - [PREX AI Strategy Agent × Binance Agent OS](hackathons/binance-agent-os/README.md) — Binance Agent OS Mini Hackathon, Track A.
 
 > This repository is a public product showcase. It contains feature descriptions, screenshots, roadmap notes, and small public integration examples. It does not contain PREX application source code, private infrastructure, credentials, or trading secrets.
